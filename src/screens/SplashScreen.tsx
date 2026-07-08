@@ -4,7 +4,7 @@ import { commonStyles } from '../styles/commonStyles';
 import { navigate } from '../utils/NavigationUtil';
 
 const SplashScreen: FC = () => {
-  const scaleAnim = useRef(new Animated.Value(0.5)).current;
+  const scaleAnim = useRef(new Animated.Value(0)).current;
 
   const navigateToHomeScreen = () => {
     navigate('HomeScreen');
@@ -13,7 +13,7 @@ const SplashScreen: FC = () => {
   useEffect(() => {
     Animated.timing(scaleAnim, {
       toValue: 1,
-      duration: 1000,
+      duration: 1200,
       useNativeDriver: true,
     }).start();
     const timerId = setTimeout(navigateToHomeScreen, 1500);
