@@ -1,24 +1,31 @@
-import { View, Image } from 'react-native';
-import React, { FC, useEffect } from 'react';
+import { View, Animated } from 'react-native';
+import React, { FC, useEffect, useRef } from 'react';
 import { commonStyles } from '../styles/commonStyles';
 import { navigate } from '../utils/NavigationUtil';
 
 const SplashScreen: FC = () => {
+  const scaleAnim = useRef(new Animated.Value(0.5)).current;
+
   const navigateToHomeScreen = () => {
     navigate('HomeScreen');
   };
 
   useEffect(() => {
-    const timerId = setTimeout(navigateToHomeScreen, 1000);
+    Animated.timing(scaleAnim, {
+      toValue: 1,
+      duration: 1000,
+      useNativeDriver: true,
+    }).start();
+    const timerId = setTimeout(navigateToHomeScreen, 1500);
     return () => clearTimeout(timerId);
-  }, []);
+  }, [scaleAnim]);
 
   return (
     <View style={commonStyles.baseContainer}>
       <View style={commonStyles.container}>
-        <Image
+        <Animated.Image
           source={require('../assets/images/logo.png')}
-          style={commonStyles.img}
+          style={[commonStyles.img, { transform: [{ scale: scaleAnim }] }]}
         />
       </View>
     </View>
