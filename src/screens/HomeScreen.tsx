@@ -1,12 +1,14 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import { View } from 'react-native';
+import React, { FC } from 'react';
+import { commonStyles } from '../styles/commonStyles';
+import HomeHeader from '../components/home/HomeHeader';
 
-const HomeScreen = () => {
+const HomeScreen: FC = () => {
   return (
-    <View>
-      <Text>HomeScreen</Text>
+    <View style={commonStyles.baseContainer}>
+      <HomeHeader />
     </View>
-  )
-}
+  );
+};
 
-export default HomeScreen
+export default HomeScreen;
