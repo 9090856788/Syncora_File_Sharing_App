@@ -6,10 +6,16 @@ import { Platform } from 'react-native';
 
 const App: FC = () => {
   useEffect(() => {
-    requestPhotoPermission();
-    console.log("requestPhotoPermission called", requestPhotoPermission());
-    checkFilePermissions(Platform.OS);
-  },[]);
+    const requestPermissions = async () => {
+      if (Platform.OS === 'ios') {
+        await requestPhotoPermission();
+      }
+
+      await checkFilePermissions();
+    };
+
+    requestPermissions();
+  }, []);
 
   return <Navigation />;
 };

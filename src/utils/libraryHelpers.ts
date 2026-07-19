@@ -1,6 +1,6 @@
 import { launchImageLibrary, Asset } from 'react-native-image-picker';
 import { pick } from '@react-native-documents/picker';
-import { PermissionsAndroid } from 'react-native';
+import { PermissionsAndroid, Platform, type Permission } from 'react-native';
 
 type MediaPickedCallback = (media: Asset) => void;
 type FilePickedCallback = (file: any) => void;
@@ -49,26 +49,47 @@ export const formatFileSize = (sizeInBytes: number): string => {
   }
 };
 
-export const checkFilePermissions = async (platform: string) => {
-  if (platform === 'android') {
-    try {
-      const granted = await PermissionsAndroid.requestMultiple([
-        PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
-        PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
-      ]);
-      if (
-        granted['android.permission.READ_EXTERNAL_STORAGE'] &&
-        granted['android.permission.WRITE_EXTERNAL_STORAGE']
-      ) {
-        console.log('STORAGE PERMISSION GRANTED ✅');
-        return true;
-      } else {
-        return false;
-      }
-    } catch {
-      return false;
-    }
-  } else {
+export const checkFilePermissions = async () => {
+  if (Platform.OS !== 'android') {
     return true;
+  }
+
+  try {
+    const permissions: Permission[] = [];
+    const sdk = Platform.Version as number;
+
+    if (sdk >= 33) {
+      if (PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES) {
+        permissions.push(PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES);
+      }
+      if (PermissionsAndroid.PERMISSIONS.READ_MEDIA_VIDEO) {
+        permissions.push(PermissionsAndroid.PERMISSIONS.READ_MEDIA_VIDEO);
+      }
+    } else {
+      permissions.push(PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE);
+      if (sdk <= 28 && PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE) {
+        permissions.push(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+      }
+    }
+
+    if (permissions.length === 0) {
+      return true;
+    }
+
+    const granted = await PermissionsAndroid.requestMultiple(permissions);
+    const allGranted = permissions.every(
+      permission => granted[permission] === PermissionsAndroid.RESULTS.GRANTED,
+    );
+
+    if (allGranted) {
+      console.log('STORAGE PERMISSION GRANTED ✅');
+      return true;
+    }
+
+    console.log('STORAGE PERMISSION DENIED ❌', granted);
+    return false;
+  } catch (error) {
+    console.error('Error requesting Android file permissions:', error);
+    return false;
   }
 };

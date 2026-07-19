@@ -33,8 +33,12 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Syncora needs access to your photo library to select files and share media.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Syncora needs permission to save shared files to your photo library.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string>Location permission is required to discover nearby devices.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
