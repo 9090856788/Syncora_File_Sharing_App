@@ -16,8 +16,8 @@ export const homeHeaderStyles = StyleSheet.create({
     width: '100%',
   },
   logo: {
-    width: screenWidth * 0.4,
-    height: screenHeight * 0.048,
+    width: screenWidth * 0.5,
+    height: screenHeight * 0.088,
     resizeMode: 'contain',
   },
   profile: {

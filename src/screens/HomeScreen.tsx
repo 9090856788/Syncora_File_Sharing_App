@@ -6,7 +6,12 @@ import HomeHeader from '../components/home/HomeHeader';
 const HomeScreen: FC = () => {
   return (
     <View style={homeHeaderStyles.mainContainer}>
+      {/* heading section */}
       <HomeHeader />
+
+      {/* body section */}
+
+      {/* footer section */}
     </View>
   );
 };
