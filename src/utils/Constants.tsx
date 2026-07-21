@@ -30,7 +30,7 @@ export const svgPath = "M0,100L120,120C240,140,480,180,720,180C960,180,1200,140,
 
 
 export enum Colors {
-  primary = '#007AFF',
+  primary = '#479af4',
   background = '#fff',
   text = '#222',
   theme = '#CF551F',
