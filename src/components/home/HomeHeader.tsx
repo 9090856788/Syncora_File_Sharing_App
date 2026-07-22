@@ -7,15 +7,26 @@ import Icons from '../global/Icons';
 // import Svg, { Path, Defs, Stop, LinearGradient } from 'react-native-svg';
 // import { screenHeight, screenWidth, svgPath } from '../../utils/Constants';
 import QRGenerateModal from '../modals/QRGenerateModal';
+import { useNavigation } from '@react-navigation/native';
+import { DrawerNavigationProp } from '@react-navigation/drawer';
+
+type HomeDrawerParamList = {
+  HomeScreen: undefined;
+  SendScreen: undefined;
+  ReceiveScreen: undefined;
+  ConnectionScreen: undefined;
+};
 
 const HomeHeader: FC = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const navigation =
+    useNavigation<DrawerNavigationProp<HomeDrawerParamList, 'HomeScreen'>>();
 
   return (
     <View style={homeHeaderStyles.mainContainer}>
       <SafeAreaView />
       <View style={[homeHeaderStyles.container, commonStyles.flexRowBetween]}>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.openDrawer()}>
           <Icons iconFamily="MaterialIcons" name="menu" color="#fff" />
         </TouchableOpacity>
 

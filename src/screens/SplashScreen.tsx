@@ -7,7 +7,7 @@ const SplashScreen: FC = () => {
   const scaleAnim = useRef(new Animated.Value(0)).current;
 
   const navigateToHomeScreen = () => {
-    navigate('HomeScreen');
+    navigate('MainDrawer');
   };
 
   useEffect(() => {

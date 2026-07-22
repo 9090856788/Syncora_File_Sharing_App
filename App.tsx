@@ -1,8 +1,10 @@
 import React, { FC, useEffect } from 'react';
+import { Platform } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Navigation from './src/navigation/Navigation';
 import { requestPhotoPermission } from './src/utils/Constants';
 import { checkFilePermissions } from './src/utils/libraryHelpers';
-import { Platform } from 'react-native';
+import { commonStyles } from './src/styles/commonStyles';
 
 const App: FC = () => {
   useEffect(() => {
@@ -16,8 +18,11 @@ const App: FC = () => {
 
     requestPermissions();
   }, []);
-
-  return <Navigation />;
+  return (
+    <GestureHandlerRootView style={commonStyles.baseContainer}>
+      <Navigation />
+    </GestureHandlerRootView>
+  );
 };
 
 export default App;
