@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, TouchableOpacity, View } from 'react-native';
 import React, { FC, useEffect, useState } from 'react';
 import { modalStyles } from '../../styles/modalStyles';
 import Animated, {
@@ -12,14 +12,16 @@ import LinearGradient from 'react-native-linear-gradient';
 import QRCode from 'react-native-qrcode-svg';
 import { multiColor } from '../../utils/Constants';
 import Modal from 'react-native-modal';
+import CustomText from '../global/CustomText';
+import Icons from '../global/Icons';
 
 interface modalProps {
   visible: boolean;
   onClose: () => void;
 }
 const QRGenerateModal: FC<modalProps> = ({ visible, onClose }) => {
-  const [loading, setLoading] = useState(false);
-  const [qrValue, setQrValue] = useState('kanhu');
+  const [loading] = useState(false);
+  const [qrValue] = useState('kanhu');
   const shimmerTranslateX = useSharedValue(-300);
 
   const shimmerAnimatedStyle = useAnimatedStyle(() => ({
@@ -80,6 +82,28 @@ const QRGenerateModal: FC<modalProps> = ({ visible, onClose }) => {
             />
           )}
         </View>
+        <View style={modalStyles.info}>
+          <CustomText style={modalStyles.infoText1}>
+            Ensure you're on the same Wi-Fi network.
+          </CustomText>
+
+          <CustomText style={modalStyles.infoText2}>
+            Ask the sender to scan this QR code to connect and transfer files.
+          </CustomText>
+        </View>
+
+        <ActivityIndicator
+          size="small"
+          color="#000"
+          style={modalStyles.activityIndicator}
+        />
+
+        <TouchableOpacity
+          onPress={() => onClose()}
+          style={modalStyles.closeButton}
+        >
+          <Icons name="close" iconFamily="Ionicons" size={24} color="#000" />
+        </TouchableOpacity>
       </View>
     </Modal>
   );

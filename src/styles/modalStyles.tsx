@@ -3,27 +3,14 @@ import { screenHeight } from '../utils/Constants';
 
 export const modalStyles = StyleSheet.create({
   modalContainer: {
-    flex: 1/2,
+    flex: 1 / 1.5,
     borderRadius: 20,
     backgroundColor: '#fff',
   },
   qrCodeContainer: {
     marginHorizontal: 20,
     marginTop: screenHeight * 0.082,
-    // borderColor: '#ccc',
     alignSelf: 'center',
-    // justifyContent: 'center',
-    // alignItems: 'center',
-    // overflow: 'hidden',
-    // borderRadius: 10,
-    // shadowColor: '#000',
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 5,
   },
   noCameraImage: {
     width: '100%',
@@ -52,6 +39,7 @@ export const modalStyles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 14,
   },
+
   skeleton: {
     width: 250,
     height: 250,
