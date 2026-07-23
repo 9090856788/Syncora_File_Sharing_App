@@ -1,6 +1,5 @@
 import { View, TouchableOpacity, Image } from 'react-native';
 import React, { FC, useState } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { homeHeaderStyles } from '../../styles/homeHeaderStyles';
 import { commonStyles } from '../../styles/commonStyles';
 import Icons from '../global/Icons';
@@ -24,25 +23,23 @@ const HomeHeader: FC = () => {
 
   return (
     <View style={homeHeaderStyles.mainContainer}>
-      <SafeAreaView />
       <View style={[homeHeaderStyles.container, commonStyles.flexRowBetween]}>
         <TouchableOpacity onPress={() => navigation.openDrawer()}>
-          <Icons iconFamily="MaterialIcons" name="menu" color="#fff" />
+          <Icons iconFamily="MaterialIcons" name="menu" color="#000" />
         </TouchableOpacity>
+        <View style={commonStyles.flexRowGap}>
+          <TouchableOpacity>
+            <Icons iconFamily="MaterialIcons" name="notifications" color="#000" />
+          </TouchableOpacity>
 
-        <TouchableOpacity>
-          <Image
-            source={require('../../assets/images/logo.png')}
-            style={homeHeaderStyles.logo}
-          />
-        </TouchableOpacity>
+          <TouchableOpacity onPress={() => setIsVisible(true)}>
+            <Image
+              source={require('../../assets/images/profile.jpg')}
+              style={homeHeaderStyles.profile}
+            />
+          </TouchableOpacity>
+        </View>
 
-        <TouchableOpacity onPress={() => setIsVisible(true)}>
-          <Image
-            source={require('../../assets/images/profile.jpg')}
-            style={homeHeaderStyles.profile}
-          />
-        </TouchableOpacity>
         {/* <Svg
           height={screenHeight * 0.17}
           width={screenWidth}

@@ -5,6 +5,8 @@ export const commonStyles = StyleSheet.create({
   baseContainer: {
     flex: 1,
     backgroundColor: Colors.background,
+    borderWidth: 1,
+    borderColor: 'red',
   },
   container: {
     flex: 1,

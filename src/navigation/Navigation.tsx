@@ -2,11 +2,11 @@ import React, { FC } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import SplashScreen from '../screens/SplashScreen';
-import HomeScreen from '../screens/HomeScreen';
-import SendScreen from '../screens/SendScreen';
-import ReceiveScreen from '../screens/ReceiveScreen';
-import ConnectionScreen from '../screens/ConnectionScreen';
+import SplashScreen from '../screens/Splash/SplashScreen';
+import HomeScreen from '../screens/Home/HomeScreen';
+import SendScreen from '../screens/Send/SendScreen';
+import ReceiveScreen from '../screens/Receive/ReceiveScreen';
+import ConnectionScreen from '../screens/Connection/ConnectionScreen';
 import { navigationRef } from '../utils/NavigationUtil';
 
 const RootStack = createNativeStackNavigator();

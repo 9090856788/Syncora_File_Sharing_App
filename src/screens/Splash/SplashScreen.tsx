@@ -1,7 +1,7 @@
 import { View, Animated } from 'react-native';
 import React, { FC, useEffect, useRef } from 'react';
-import { commonStyles } from '../styles/commonStyles';
-import { navigate } from '../utils/NavigationUtil';
+import { navigate } from '../../utils/NavigationUtil';
+import { commonStyles } from '../../styles/commonStyles';
 
 const SplashScreen: FC = () => {
   const scaleAnim = useRef(new Animated.Value(0)).current;
@@ -24,7 +24,7 @@ const SplashScreen: FC = () => {
     <View style={commonStyles.baseContainer}>
       <View style={commonStyles.container}>
         <Animated.Image
-          source={require('../assets/images/logo.png')}
+          source={require('../../assets/images/logo.png')}
           style={[commonStyles.img, { transform: [{ scale: scaleAnim }] }]}
         />
       </View>

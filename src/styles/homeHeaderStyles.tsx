@@ -3,7 +3,9 @@ import { Colors, screenHeight, screenWidth } from '../utils/Constants';
 
 export const homeHeaderStyles = StyleSheet.create({
   mainContainer: {
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.background,
+    borderWidth: 1,
+    borderColor: 'red',
   },
   container: {
     padding: 10,
