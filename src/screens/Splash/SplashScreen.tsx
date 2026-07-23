@@ -24,7 +24,7 @@ const SplashScreen: FC = () => {
     <View style={commonStyles.baseContainer}>
       <View style={commonStyles.container}>
         <Animated.Image
-          source={require('../../assets/images/logo.png')}
+          source={require('../../assets/images/syncora_logo.png')}
           style={[commonStyles.img, { transform: [{ scale: scaleAnim }] }]}
         />
       </View>
