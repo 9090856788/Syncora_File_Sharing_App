@@ -1,12 +1,38 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import React, { FC } from 'react';
+import { Text, View } from 'react-native';
 
-const SplashIndicator = () => {
-  return (
-    <View>
-      <Text>SplashIndicator</Text>
-    </View>
-  )
+import { splashStyles } from '../../styles/splashStyles';
+
+interface SplashIndicatorProps {
+  totalSlides: number;
+  currentIndex: number;
+  highlight: string;
 }
 
-export default SplashIndicator
+const SplashIndicator: FC<SplashIndicatorProps> = ({
+  totalSlides,
+  currentIndex,
+  highlight,
+}) => {
+  return (
+    <View style={splashStyles.indicatorWrapper}>
+      <View style={splashStyles.indicatorContainer}>
+        {Array.from({ length: totalSlides }).map((_, index) => (
+          <View
+            key={index}
+            style={[
+              splashStyles.dot,
+              currentIndex === index && splashStyles.activeDot,
+            ]}
+          />
+        ))}
+      </View>
+
+      <View>
+        <Text style={splashStyles.highlight}>{highlight}</Text>
+      </View>
+    </View>
+  );
+};
+
+export default SplashIndicator;

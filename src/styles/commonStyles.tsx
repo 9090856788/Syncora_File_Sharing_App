@@ -4,19 +4,15 @@ import { Colors, screenWidth } from '../utils/Constants';
 export const commonStyles = StyleSheet.create({
   baseContainer: {
     flex: 1,
-    backgroundColor: Colors.background,
-    borderWidth: 1,
-    borderColor: 'red',
   },
   container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: Colors.background,
+    flex: 0.2,
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
   },
   img: {
-    width: screenWidth * 0.5,
-    height: screenWidth * 0.5,
+    width: screenWidth * 0.3,
+    height: screenWidth * 0.3,
     resizeMode: 'contain',
   },
   flexRowBetween: {

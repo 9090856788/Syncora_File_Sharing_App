@@ -8,6 +8,7 @@ import {
   TextStyle,
 } from 'react-native';
 import { RFValue } from 'react-native-responsive-fontsize';
+
 import { Colors } from '../../utils/Constants';
 
 export type Variant = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'h7';
@@ -21,13 +22,13 @@ export type FontFamily =
 
 type PlatformType = 'android' | 'ios';
 
-interface Typography {
+interface TypographyConfig {
   android: number;
   ios: number;
   fontFamily: FontFamily;
 }
 
-const typography: Record<Variant, Typography> = {
+const typography: Record<Variant, TypographyConfig> = {
   h1: {
     android: 24,
     ios: 22,
@@ -69,15 +70,17 @@ export interface CustomTextProps extends TextProps {
   variant?: Variant;
   fontFamily?: FontFamily;
   fontSize?: number;
+  fontWeight?: TextStyle['fontWeight'];
   color?: string;
   style?: StyleProp<TextStyle>;
   children?: ReactNode;
 }
 
 const CustomText: FC<CustomTextProps> = ({
-  variant = 'h6',
+  variant = 'h5',
   fontFamily,
   fontSize,
+  fontWeight,
   color = Colors.text,
   style,
   children,
@@ -85,15 +88,16 @@ const CustomText: FC<CustomTextProps> = ({
 }) => {
   const platform = Platform.OS as PlatformType;
 
-  const textStyle = useMemo(() => {
+  const textStyle = useMemo<TextStyle>(() => {
     const config = typography[variant];
 
     return {
       fontSize: RFValue(fontSize ?? config[platform]),
       fontFamily: fontFamily ?? config.fontFamily,
+      fontWeight,
       color,
     };
-  }, [variant, fontFamily, fontSize, color, platform]);
+  }, [variant, fontFamily, fontSize, fontWeight, color, platform]);
 
   return (
     <Text {...rest} style={[styles.text, textStyle, style]}>

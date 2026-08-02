@@ -1,12 +1,18 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import React, { FC } from 'react';
+import { Image, ImageSourcePropType, View } from 'react-native';
 
-const SplashImage = () => {
-  return (
-    <View>
-      <Text>SplashImage</Text>
-    </View>
-  )
+import { splashStyles } from '../../styles/splashStyles';
+
+interface SplashImageProps {
+  image: ImageSourcePropType;
 }
 
-export default SplashImage
+const SplashImage: FC<SplashImageProps> = ({ image }) => {
+  return (
+    <View style={splashStyles.imageContainer}>
+      <Image source={image} style={splashStyles.image} />
+    </View>
+  );
+};
+
+export default SplashImage;
